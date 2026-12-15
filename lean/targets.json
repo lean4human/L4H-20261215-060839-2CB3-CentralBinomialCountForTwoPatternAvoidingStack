@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-060839-2CB3-CentralBinomialCountForTwoPatternAvoidingStack",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "822e028ad477722347f71bfe0f65220260c4fe0cb691501888d0e4efe9b95281",
+      "source": {
+        "revision": "6095d4dee967b5e9743c586f7fb8df5813259b1b",
+        "path": "README.md",
+        "sha256": "5aa8ef8bd20cf2f521dddbaf344a191f153cd9e2744f8aea309f63012047797a",
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "William Zhao, Stack-sorting with stacks avoiding vincular patterns, arXiv:2410.17057v1 (2024). Section 5, page 21, Table 4, A000984 row and the following conjecture sentence.",
+        "prior_credit": "William Zhao stated the conjecture in Table 4 based on computation and identified A000984 as the matching sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma_1=1\\underline{23}$ and $\\sigma_2=\\underline{23}1$. Is Zhao’s Table 4 conjecture true for every positive integer $n$?\n$$\n\\left|\\operatorname{Sort}_n(\\operatorname{SC}_{\\sigma_1,\\sigma_2})\\right|\n= \\binom{2n-2}{n-1}.\n$$",
+          "title": "Central binomial counts for Zhao’s stack avoiding 1-23 and 23-1",
+          "value": "The conjecture asks for an exact count of the sorting class of a right-greedy stack with two simultaneous vincular restrictions."
+        },
+        "zh": {
+          "statement": "设 $\\sigma_1=1\\underline{23}$、$\\sigma_2=\\underline{23}1$。Zhao 在表 4 中提出的下列等式是否对每个正整数 $n$ 成立？\n$$\n\\left|\\operatorname{Sort}_n(\\operatorname{SC}_{\\sigma_1,\\sigma_2})\\right|\n= \\binom{2n-2}{n-1}.\n$$",
+          "title": "同时规避 1-23 和 23-1 的栈排序类的中心二项式计数",
+          "value": "该猜想要求精确计数同时规避两个邻接模式的右贪心栈的排序类。"
+        }
+      }
+    }
+  }
 }
