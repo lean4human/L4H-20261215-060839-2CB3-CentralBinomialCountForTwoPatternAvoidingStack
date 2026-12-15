@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The stack is read from top to bottom.",
+      "id": "stack-order",
+      "lean_fragment": "waiting :: top :: rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence of $1\\underline{23}$ has relative order $123$ with its last two entries adjacent.",
+      "id": "last-two-adjacent",
+      "lean_fragment": "zhaoHasTriple false true zhaoOrder123 stack",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence of $\\underline{23}1$ has relative order $231$ with its first two entries adjacent.",
+      "id": "first-two-adjacent",
+      "lean_fragment": "zhaoHasTriple true false zhaoOrder231 stack",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It pushes the next entry if the resulting stack avoids both patterns. Otherwise it pops the top entry to the output and tries the same input entry again.",
+      "id": "greedy-push-pop-retry",
+      "lean_fragment": "def zhaoForbiddenStack (stack : List Nat) : Bool :=\n  zhaoHasTriple false true zhaoOrder123 stack ||\n    zhaoHasTriple true false zhaoOrder231 stack\n\n/-- Push the waiting entry as soon as possible, returning any entries popped first. -/\ndef zhaoPush (waiting : Nat) : List Nat → List Nat × List Nat\n  | [] => ([], [waiting])\n  | top :: rest =>\n      if zhaoForbiddenStack (waiting :: top :: rest) then\n        let (popped, stack) := zhaoPush waiting rest\n        (top :: popped, stack)\n      else\n        ([], waiting :: top :: rest)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The right-greedy map $\\operatorname{SC}_{\\sigma_1,\\sigma_2}$ reads the input from left to right. It pushes the next entry if the resulting stack avoids both patterns. Otherwise it pops the top entry to the output and tries the same input entry again. Once the input is exhausted, it drains the stack into the output.",
+      "id": "input-order-and-drain",
+      "lean_fragment": "def zhaoRightGreedyStack : List Nat → List Nat → List Nat\n  | [], stack => stack\n  | waiting :: unread, stack =>\n      let (popped, nextStack) := zhaoPush waiting stack\n      popped ++ zhaoRightGreedyStack unread nextStack",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sorting class $\\operatorname{Sort}_n(\\operatorname{SC}_{\\sigma_1,\\sigma_2})$ consists of inputs in $\\mathfrak{S}_n$ whose output avoids classical $231$, with no adjacency requirement.",
+      "id": "classical-output-231",
+      "lean_fragment": "def zhaoTableFourSortingClass (n : Nat) : Finset (Equiv.Perm (Fin n)) :=\n  Finset.univ.filter fun π =>\n    let input := (List.finRange n).map fun i => (π i).val\n    zhaoHasTriple false false zhaoOrder231 (zhaoRightGreedyStack input []) = false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every positive integer $n$?",
+      "id": "positive-length",
+      "lean_fragment": "∀ n : Nat, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|\\operatorname{Sort}_n(\\operatorname{SC}_{\\sigma_1,\\sigma_2})\\right|\n= \\binom{2n-2}{n-1}.",
+      "id": "central-binomial-count",
+      "lean_fragment": "(zhaoTableFourSortingClass n).card = Nat.choose (2 * n - 2) (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6095d4dee967b5e9743c586f7fb8df5813259b1b",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the full cardinality claim for every positive length. It encodes the adjacency of each forbidden stack pattern, the deterministic stack operation, and the classical 231 test on the output.",
+      "credit": "William Zhao proposed the count in section 5, page 21, Table 4 of arXiv:2410.17057v1 (2024), in the A000984 row. Knuth’s classical 231 criterion, stated as Lemma 3.1 in Zhao, identifies the outputs sorted by the final ordinary stack.",
+      "motivation": "Zhao asks for the exact size of the sorting class of a right-greedy stack subject to two simultaneous vincular restrictions. The computation in Table 4 suggests the shifted central binomial sequence.",
+      "statement": "Let $\\sigma_1=1\\underline{23}$ and $\\sigma_2=\\underline{23}1$. Is Zhao’s Table 4 conjecture true for every positive integer $n$?\n$$\n\\left|\\operatorname{Sort}_n(\\operatorname{SC}_{\\sigma_1,\\sigma_2})\\right|\n= \\binom{2n-2}{n-1}.\n$$",
+      "title": "Central binomial counts for Zhao’s stack avoiding 1-23 and 23-1"
+    },
+    "zh": {
+      "contribution": "冻结目标给出所有正长度的基数等式，并编码两个模式各自的相邻条件、确定的栈操作以及对输出的经典 231 规避检验。",
+      "credit": "William Zhao 在 2024 年的 arXiv:2410.17057v1 第 5 节第 21 页表 4 的 A000984 行提出这项计数。文中引理 3.1 转述 Knuth 的经典 231 判据，用于判断第一栈的输出能否被普通栈排成恒等排列。",
+      "motivation": "Zhao 询问同时规避两个邻接模式的右贪心栈排序类的精确大小。表 4 的计算指向按排列长度减一取下标的中心二项式系数。",
+      "statement": "设 $\\sigma_1=1\\underline{23}$、$\\sigma_2=\\underline{23}1$。Zhao 在表 4 中提出的下列等式是否对每个正整数 $n$ 成立？\n$$\n\\left|\\operatorname{Sort}_n(\\operatorname{SC}_{\\sigma_1,\\sigma_2})\\right|\n= \\binom{2n-2}{n-1}.\n$$",
+      "title": "同时规避 1-23 和 23-1 的栈排序类的中心二项式计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-060839-2CB3-CentralBinomialCountForTwoPatternAvoidingStack",
+  "review_scope": {
+    "boundary_cases": "量化所有 n≥1，含 n=1 和 n=2，没有上界。在 n=1 时两边均为 1，在 n=2 时两边均为 2。只在此范围内取自然数减法，因此 2*n-2 与 n-1 都是原式所指整数。独立枚举支持 n=1 至 8，依次为 1、2、6、20、70、252、924、3432。",
+    "correspondence": {
+      "conclusion": "每个正长度的排序类基数等于二项式系数，上标参数为 2n−2，下标参数为 n−1。",
+      "correspondence": "冻结 README 的数学内容与同 revision 管理回读英文本一致。管理回读中英文的题面及假设用部署锁定的 KaTeX 0.19.1 严格渲染后，逐语种对应公式一致。Target.lean 枚举等价置换并用经典 231 规避筛选，Nat.choose 给出精确等式。",
+      "definitions": "第 3–4 页第 2.1 节用相对次序、子序列和下划线定义邻接模式。第 1 页摘要和第 20 页第 5 节定义右贪心机制。第 21 页明确要求栈同时规避两个模式。第 4 页第 3 节与引理 3.1 给出排序类的经典 231 输出判据。",
+      "hypotheses": "长度是正整数。每个输入是该长度的一次排列。栈从顶到底读，第一模式要求选中三项中的后两项相邻，第二模式要求前两项相邻。",
+      "reviewer": "site-review-5eCDujEuheSHBc_zgaAth95NMmF_0aGFev0FCSoXn4w",
+      "scope": "完整覆盖表 4 的 A000984 行及其紧随的猜想句。对任意不同元素组成的栈，相邻上升 x<y 触发 1-23 当且仅当此前有元素小于 x，触发 23-1 当且仅当此后有元素小于 x。同时规避等价于每个相邻上升从整个栈的最小元素开始。因此栈至多有一个相邻上升，若有则在全局最小元素后上升，最小元素前与最小元素后的各段分别严格下降。这样的栈规避经典 123。于是可把 1-23 换成经典 123，同时保留 23-1，这对每个候选栈、同一右贪心映射、同一排序类及所有正长度的计数均等价。该等价表述对应题号 L4H-20261215-060839-2CB3-CentralBinomialCountForTwoPatternAvoidingStack，交付材料没有为它给出另一题号。",
+      "source_statement": "arXiv:2410.17057v1, section 5, printed and PDF page 21, Table 4, A000984, paired with the sentence \"We leave the proof of these results tabulated in Table 4 as conjectures.\""
+    },
+    "dependencies": "依赖 Zhao 第 2.1 节、引理 3.1 和第 5 节的定义与原问。第 4 页引理 2.2 和推论 2.3 对经典 231 的等价写法要求后两项 31 相邻，第 21 页表 4 的 A000984 行要求 23 相邻。对照输入 2413，原栈输出 3142，含经典 231，同时规避经典 123、经典 231 的栈输出 1432，规避经典 231。独立枚举在 n=4 分别计得 20 和 21。第 21 页引文 [2]、[3] 在原文所述的共同范围是两个经典模式，不能借这段引文覆盖本题。同 revision 的管理回读有 Zhao 原文引文 original-conjecture，OEIS A000984 是偏移一位的数列对照。给定固定材料未提供本行全范围的证明或反例、固定解答声明或另一个覆盖本题的永久题号。该范围结论限于交付材料。",
+    "domains": "List.finRange n 按升序遍历所有 Fin n 的位置。Equiv.Perm (Fin n) 是所有该长度排列的有限类型，.val 取 0 至 n−1 的标签。平移标签保持所有严格比较和相邻关系。",
+    "nonvacuity": "每个允许长度都有输入，例如恒等排列。过滤确实区分输入，例如长度 4 的 2413 在原题中被排除。量词允许全部正整数长度。",
+    "preparer": "site-publication-6095d4dee967b5e9743c586f7fb8df5813259b1b",
+    "reviewer": "site-review-5eCDujEuheSHBc_zgaAth95NMmF_0aGFev0FCSoXn4w",
+    "source_sha256": "5aa8ef8bd20cf2f521dddbaf344a191f153cd9e2744f8aea309f63012047797a",
+    "target_digest": "822e028ad477722347f71bfe0f65220260c4fe0cb691501888d0e4efe9b95281"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "William Zhao, Stack-sorting with stacks avoiding vincular patterns, arXiv:2410.17057v1 (2024). Section 5, page 21, Table 4, A000984 row and the following conjecture sentence.",
+    "path": "README.md",
+    "prior_credit": "William Zhao stated the conjecture in Table 4 based on computation and identified A000984 as the matching sequence.",
+    "revision": "6095d4dee967b5e9743c586f7fb8df5813259b1b",
+    "sha256": "5aa8ef8bd20cf2f521dddbaf344a191f153cd9e2744f8aea309f63012047797a"
+  },
+  "source_digest": "5aa8ef8bd20cf2f521dddbaf344a191f153cd9e2744f8aea309f63012047797a",
+  "sources": {
+    "README.md": {
+      "sha256": "5aa8ef8bd20cf2f521dddbaf344a191f153cd9e2744f8aea309f63012047797a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Test for a three-entry pattern with the specified adjacency requirements. -/\ndef zhaoHasTriple (adjacentFirst adjacentLast : Bool)\n    (orderTest : Nat → Nat → Nat → Bool) (entries : List Nat) : Bool :=\n  let indexed := entries.zip (List.range entries.length)\n  indexed.any fun (a, i) =>\n    indexed.any fun (b, j) =>\n      indexed.any fun (c, k) =>\n        decide (i < j ∧ j < k) &&\n          (!adjacentFirst || decide (i + 1 = j)) &&\n          (!adjacentLast || decide (j + 1 = k)) && orderTest a b c\n\ndef zhaoOrder123 (a b c : Nat) : Bool := decide (a < b ∧ b < c)\n\ndef zhaoOrder231 (a b c : Nat) : Bool := decide (c < a ∧ a < b)\n\n/-- The first stack avoids 1-23 and 23-1 simultaneously, read from top to bottom. -/\ndef zhaoForbiddenStack (stack : List Nat) : Bool :=\n  zhaoHasTriple false true zhaoOrder123 stack ||\n    zhaoHasTriple true false zhaoOrder231 stack\n\n/-- Push the waiting entry as soon as possible, returning any entries popped first. -/\ndef zhaoPush (waiting : Nat) : List Nat → List Nat × List Nat\n  | [] => ([], [waiting])\n  | top :: rest =>\n      if zhaoForbiddenStack (waiting :: top :: rest) then\n        let (popped, stack) := zhaoPush waiting rest\n        (top :: popped, stack)\n      else\n        ([], waiting :: top :: rest)\n\n/-- Process the unread entries from left to right and drain the stack at the conclusion. -/\ndef zhaoRightGreedyStack : List Nat → List Nat → List Nat\n  | [], stack => stack\n  | waiting :: unread, stack =>\n      let (popped, nextStack) := zhaoPush waiting stack\n      popped ++ zhaoRightGreedyStack unread nextStack\n\n/-- The sorting class consists of inputs whose output avoids classical 231. -/\ndef zhaoTableFourSortingClass (n : Nat) : Finset (Equiv.Perm (Fin n)) :=\n  Finset.univ.filter fun π =>\n    let input := (List.finRange n).map fun i => (π i).val\n    zhaoHasTriple false false zhaoOrder231 (zhaoRightGreedyStack input []) = false\n\n/-- William Zhao, arXiv:2410.17057v1, Section 5, Table 4, A000984 row. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 1 ≤ n → (zhaoTableFourSortingClass n).card = Nat.choose (2 * n - 2) (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "822e028ad477722347f71bfe0f65220260c4fe0cb691501888d0e4efe9b95281"
+  },
+  "target_id": "proposition"
+}
